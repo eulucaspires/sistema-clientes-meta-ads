@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Guia Visual - Novas Funcionalidades</title>
+    <style>
+        body {
+            font-family: Inter, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .step h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .feature-list {
+            background: linear-gradient(135deg, #667eea10 0%, #764ba220 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .feature-list ul {
+            margin: 0;
+        }
+        
+        .feature-list li {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 2px solid #ff6b35;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .screenshot {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            margin: 1rem 0;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .icon {
+            font-size: 1.2em;
+            margin-right: 0.5rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chart-bar"></i> Guia Visual - Novas Funcionalidades</h1>
+            <p>Interface de Relatórios Meta Ads implementada com sucesso!</p>
+        </div>
+        
+        <div class="content">
+            <div class="success">
+                <strong><i class="fas fa-check-circle"></i> Status:</strong> Todas as funcionalidades foram implementadas e estão prontas para uso!
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fas fa-play"></i>Passo 1: Abrir o Sistema</h3>
+                <p>Abra o arquivo <strong>index.html</strong> no seu navegador ou use o link abaixo:</p>
+                <a href="index.html" class="btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Abrir Sistema
+                </a>
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fas fa-user-plus"></i>Passo 2: Adicionar Cliente</h3>
+                <p>1. Clique no botão <strong>"Adicionar Cliente"</strong></p>
+                <p>2. Preencha os dados do cliente</p>
+                <p>3. <strong>IMPORTANTE:</strong> No campo <strong>"ID Conta Meta Ads"</strong>, insira o ID da conta (formato: act_123456789)</p>
+                
+                <div class="screenshot">
+                    <i class="fas fa-image"></i> Aqui você verá o formulário de cliente com o campo "ID Conta Meta Ads"
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fab fa-facebook"></i>Passo 3: Ver Campanhas Meta</h3>
+                <p>1. Na lista de clientes, clique no botão <strong>"Ver Campanhas Meta"</strong></p>
+                <p>2. O modal será aberto com as campanhas E as novas funcionalidades</p>
+                
+                <div class="highlight">
+                    <strong><i class="fas fa-star"></i> AQUI ESTÃO AS NOVAS FUNCIONALIDADES!</strong><br>
+                    Logo após o resumo da conta, você verá a seção "Relatórios e Filtros"
+                </div>
+            </div>
+            
+            <div class="feature-list">
+                <h3><i class="icon fas fa-list"></i>Funcionalidades Disponíveis:</h3>
+                <ul>
+                    <li><strong><i class="fas fa-calendar-alt"></i> Filtros de Período:</strong> Hoje, Ontem, Este Mês, Mês Passado</li>
+                    <li><strong><i class="fas fa-calendar-day"></i> Período Customizado:</strong> Selecione datas específicas</li>
+                    <li><strong><i class="fas fa-wallet"></i> Saldo da Conta:</strong> Visualização em tempo real + botão atualizar</li>
+                    <li><strong><i class="fas fa-file-alt"></i> Relatórios:</strong> Últimos 7 dias, 30 dias, período customizado</li>
+                    <li><strong><i class="fab fa-whatsapp"></i> WhatsApp:</strong> Formatação automática para mensagens</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fas fa-cogs"></i>Passo 4: Configurar Token (Se Necessário)</h3>
+                <p>Para usar as funcionalidades de API, configure seu token no arquivo <strong>meta-ads-config.js</strong>:</p>
+                
+                <div class="code-block">
+// Linha aproximada 25 do arquivo meta-ads-config.js
+this.accessToken = 'SEU_TOKEN_AQUI';
+                </div>
+                
+                <div class="warning">
+                    <strong><i class="fas fa-exclamation-triangle"></i> Importante:</strong> 
+                    Sem o token, as funcionalidades de relatório e saldo não funcionarão, mas a interface visual estará visível.
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fas fa-bug"></i>Resolução de Problemas</h3>
+                
+                <h4>🔍 Não vejo a seção "Relatórios e Filtros":</h4>
+                <ul>
+                    <li>Verifique se o campo "ID Conta Meta Ads" está preenchido</li>
+                    <li>Recarregue a página (F5)</li>
+                    <li>Verifique o console do navegador (F12)</li>
+                </ul>
+                
+                <h4>🔍 Botões não funcionam:</h4>
+                <ul>
+                    <li>Configure o token de acesso no meta-ads-config.js</li>
+                    <li>Verifique se o ID da conta está correto</li>
+                    <li>Verifique as permissões da conta Meta Ads</li>
+                </ul>
+                
+                <h4>🔍 Teste no Console:</h4>
+                <div class="code-block">
+// Cole este comando no console do navegador (F12):
+testarRelatorios();
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3><i class="icon fas fa-magic"></i>Exemplo de Uso</h3>
+                <p><strong>Fluxo completo:</strong></p>
+                <ol>
+                    <li>Adicione um cliente com ID da conta Meta</li>
+                    <li>Clique em "Ver Campanhas Meta"</li>
+                    <li>Na seção "Relatórios e Filtros", clique em "Últimos 7 Dias"</li>
+                    <li>O relatório será gerado e exibido</li>
+                    <li>Clique em "Copiar Texto" ou "Enviar WhatsApp"</li>
+                </ol>
+                
+                <div class="screenshot">
+                    <i class="fas fa-mobile-alt"></i> O relatório será formatado perfeitamente para WhatsApp com emojis e estrutura profissional
+                </div>
+            </div>
+            
+            <div class="success">
+                <h3><i class="icon fas fa-trophy"></i>Parabéns!</h3>
+                <p>Você agora tem um sistema completo de relatórios Meta Ads integrado ao seu sistema de gestão de clientes!</p>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="index.html" class="btn">
+                        <i class="fas fa-rocket"></i> Começar a Usar Agora
+                    </a>
+                    
+                    <a href="DOCUMENTACAO-RELATORIOS.md" class="btn">
+                        <i class="fas fa-book"></i> Ver Documentação Completa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

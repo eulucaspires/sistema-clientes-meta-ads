@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Controle Clientes - DEMO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Demo Banner Styles -->
+    <style>
+        .demo-banner {
+            background: linear-gradient(135deg, #f85149, #ff6b35);
+            color: white;
+            padding: 0.75rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .demo-banner i {
+            margin-right: 0.5rem;
+            font-size: 1.1em;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: var(--shadow-sm); }
+            50% { box-shadow: 0 4px 20px rgba(248, 81, 73, 0.4); }
+        }
+        
+        /* Ajustar header para compensar o banner */
+        .header {
+            top: 49px; /* altura do banner */
+        }
+        
+        /* Clients List for Demo */
+        .clients-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        <i class="fas fa-play-circle"></i>
+        VERSÃO DEMONSTRAÇÃO - 8 clientes de exemplo já carregados para teste!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="header-title">🎯 Controle Clientes <span style="font-size: 0.6em; opacity: 0.7;">DEMO</span></h1>
+                <div class="header-stats">
+                    <span class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span id="total-clients">0</span> Clientes
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        R$ <span id="total-budget">0,00</span>
+                    </span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" id="add-client-btn">
+                    <i class="fas fa-plus"></i>
+                    Adicionar Cliente
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label class="filter-label">🔍 Buscar:</label>
+                <input type="text" id="search-input" class="filter-input" placeholder="Digite o nome do cliente...">
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">📊 Ordenar por:</label>
+                <select id="sort-select" class="filter-select">
+                    <option value="name-asc">Nome (A-Z)</option>
+                    <option value="name-desc">Nome (Z-A)</option>
+                    <option value="budget-desc">Orçamento (Maior)</option>
+                    <option value="budget-asc">Orçamento (Menor)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">💳 Pagamento:</label>
+                <select id="payment-filter" class="filter-select">
+                    <option value="">Todos</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Boleto">Boleto</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">👤 Gestor:</label>
+                <select id="manager-filter" class="filter-select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">🏷️ Nicho:</label>
+                <select id="niche-filter" class="filter-select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <button class="btn btn-secondary" id="clear-filters">
+                <i class="fas fa-times"></i>
+                Limpar Filtros
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Clients Grid -->
+        <div class="clients-grid" id="clients-grid">
+            <!-- Client cards will be inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <button class="pagination-btn" id="prev-btn" disabled>
+                <i class="fas fa-chevron-left"></i>
+                Anterior
+            </button>
+            
+            <div class="pagination-info">
+                Página <span id="current-page">1</span> de <span id="total-pages">1</span>
+                (<span id="showing-count">0</span> de <span id="total-count">0</span> clientes)
+            </div>
+            
+            <button class="pagination-btn" id="next-btn" disabled>
+                Próximo
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Add/Edit Client Modal -->
+    <div class="modal" id="client-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">
+                    <i class="fas fa-user-plus"></i>
+                    Adicionar Cliente
+                </h2>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="client-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">👤 Nome:</label>
+                            <input type="text" id="client-name" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🏷️ Nichos:</label>
+                            <div class="niche-selection" id="niche-selection">
+                                <!-- Niche checkboxes will be added here -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">💰 Orçamento Mensal (R$):</label>
+                            <input type="number" id="monthly-budget" class="form-input" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">📱 Saldo Meta Ads (R$):</label>
+                            <input type="number" id="meta-balance" class="form-input" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🔍 Saldo Google Ads (R$):</label>
+                            <input type="number" id="google-balance" class="form-input" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">💳 Método de Pagamento:</label>
+                            <select id="payment-method" class="form-select" required>
+                                <option value="">Selecione...</option>
+                                <option value="PIX">PIX</option>
+                                <option value="Boleto">Boleto</option>
+                                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">👤 Gestor Responsável:</label>
+                            <div class="manager-selection">
+                                <select id="manager-select" class="form-select" required>
+                                    <option value="">Selecione...</option>
+                                </select>
+                                <button type="button" class="btn btn-small" id="add-manager-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Novo Gestor
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">📅 Última Recarga:</label>
+                            <input type="date" id="last-recharge" class="form-input" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">💬 Comentários:</label>
+                            <div class="comments-section" id="comments-section">
+                                <!-- Comments will be added here -->
+                            </div>
+                            <div class="comment-input-group">
+                                <textarea id="new-comment" class="form-textarea" placeholder="Adicione um comentário..." rows="2"></textarea>
+                                <button type="button" class="btn btn-small" id="add-comment-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="balance-checked">
+                                <span class="checkbox-custom"></span>
+                                ✅ Saldo conferido hoje
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-btn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button type="submit" form="client-form" class="btn btn-primary" id="save-btn">
+                    <i class="fas fa-save"></i>
+                    Salvar Cliente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Manager Modal -->
+    <div class="modal" id="manager-modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-user-plus"></i>
+                    Adicionar Gestor
+                </h2>
+                <button class="modal-close" id="manager-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">👤 Nome do Gestor:</label>
+                    <input type="text" id="new-manager-name" class="form-input" placeholder="Digite o nome..." required>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-manager-btn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-primary" id="save-manager-btn">
+                    <i class="fas fa-save"></i>
+                    Adicionar Gestor
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Confirmar Ação
+                </h2>
+            </div>
+
+            <div class="modal-body">
+                <p id="confirmation-message">Tem certeza que deseja realizar esta ação?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-danger" id="confirm-ok-btn">
+                    <i class="fas fa-check"></i>
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Dados de exemplo para demo
+        const dadosDemo = [
+            {
+                id: "1701234567890",
+                name: "Tech Solutions Ltda",
+                niches: ["Tecnologia", "Consultoria", "E-commerce"],
+                monthlyBudget: 15000.00,
+                metaBalance: 3500.00,
+                googleBalance: 4200.00,
+                paymentMethod: "PIX",
+                manager: "Lucas",
+                lastRecharge: "2025-08-10",
+                balanceChecked: true,
+                comments: [
+                    {
+                        id: "1701234567891",
+                        text: "Cliente muito satisfeito com os resultados. ROI acima de 300% nos últimos 3 meses.",
+                        date: "2025-08-15T09:30:00.000Z"
+                    },
+                    {
+                        id: "1701234567892",
+                        text: "Reunião agendada para quarta-feira às 14h para revisar estratégia Q4.",
+                        date: "2025-08-14T16:45:00.000Z"
+                    }
+                ],
+                createdAt: "2025-07-01T10:00:00.000Z"
+            },
+            {
+                id: "1701234567893",
+                name: "Bella Vita Estética",
+                niches: ["Saúde & Bem-estar", "Moda & Beleza"],
+                monthlyBudget: 8500.00,
+                metaBalance: 2100.00,
+                googleBalance: 1800.00,
+                paymentMethod: "Cartão de Crédito",
+                manager: "Jhonay",
+                lastRecharge: "2025-08-12",
+                balanceChecked: false,
+                comments: [
+                    {
+                        id: "1701234567894",
+                        text: "Campanha de lançamento do novo tratamento facial está performando muito bem.",
+                        date: "2025-08-13T11:15:00.000Z"
+                    }
+                ],
+                createdAt: "2025-07-15T14:30:00.000Z"
+            },
+            {
+                id: "1701234567895",
+                name: "Fitness Pro Academia",
+                niches: ["Fitness", "Saúde & Bem-estar"],
+                monthlyBudget: 6000.00,
+                metaBalance: 1500.00,
+                googleBalance: 1200.00,
+                paymentMethod: "Boleto",
+                manager: "Gabriel",
+                lastRecharge: "2025-08-08",
+                balanceChecked: true,
+                comments: [
+                    {
+                        id: "1701234567896",
+                        text: "Aumento de 45% nas matrículas desde o início da campanha digital.",
+                        date: "2025-08-12T08:20:00.000Z"
+                    },
+                    {
+                        id: "1701234567897",
+                        text: "Cliente solicitou foco em campanha para público feminino 25-35 anos.",
+                        date: "2025-08-10T15:00:00.000Z"
+                    }
+                ],
+                createdAt: "2025-06-20T09:45:00.000Z"
+            },
+            {
+                id: "1701234567898",
+                name: "Sabores da Terra Restaurante",
+                niches: ["Alimentação"],
+                monthlyBudget: 4500.00,
+                metaBalance: 800.00,
+                googleBalance: 1100.00,
+                paymentMethod: "PIX",
+                manager: "Caio",
+                lastRecharge: "2025-08-11",
+                balanceChecked: false,
+                comments: [
+                    {
+                        id: "1701234567899",
+                        text: "Delivery cresceu 60% com as campanhas no Meta. Cliente muito satisfeito.",
+                        date: "2025-08-11T19:30:00.000Z"
+                    }
+                ],
+                createdAt: "2025-08-01T12:00:00.000Z"
+            },
+            {
+                id: "1701234567900",
+                name: "EduTech Cursos Online",
+                niches: ["Educação", "Tecnologia"],
+                monthlyBudget: 12000.00,
+                metaBalance: 2800.00,
+                googleBalance: 3500.00,
+                paymentMethod: "Cartão de Crédito",
+                manager: "Thiago",
+                lastRecharge: "2025-08-14",
+                balanceChecked: true,
+                comments: [
+                    {
+                        id: "1701234567901",
+                        text: "Lançamento do curso de Python está superando expectativas. Vendas 200% acima da meta.",
+                        date: "2025-08-14T10:45:00.000Z"
+                    },
+                    {
+                        id: "1701234567902",
+                        text: "Planejando campanha para Black Friday. Reunião marcada para segunda-feira.",
+                        date: "2025-08-13T14:20:00.000Z"
+                    }
+                ],
+                createdAt: "2025-05-10T16:30:00.000Z"
+            },
+            {
+                id: "1701234567903",
+                name: "Casa Moderna Decorações",
+                niches: ["Casa & Decoração", "E-commerce"],
+                monthlyBudget: 7800.00,
+                metaBalance: 1900.00,
+                googleBalance: 2200.00,
+                paymentMethod: "PIX",
+                manager: "Lottar",
+                lastRecharge: "2025-08-09",
+                balanceChecked: false,
+                comments: [
+                    {
+                        id: "1701234567904",
+                        text: "Campanha de sala de estar performou muito bem. ROAS de 4.2x.",
+                        date: "2025-08-12T13:15:00.000Z"
+                    }
+                ],
+                createdAt: "2025-07-22T11:20:00.000Z"
+            },
+            {
+                id: "1701234567905",
+                name: "PetLove Veterinária",
+                niches: ["Pet Shop", "Saúde & Bem-estar"],
+                monthlyBudget: 5500.00,
+                metaBalance: 1300.00,
+                googleBalance: 900.00,
+                paymentMethod: "Boleto",
+                manager: "Yuri",
+                lastRecharge: "2025-08-13",
+                balanceChecked: true,
+                comments: [
+                    {
+                        id: "1701234567906",
+                        text: "Campanha de vacinação trouxe muitos novos clientes. Agendamentos aumentaram 80%.",
+                        date: "2025-08-13T16:40:00.000Z"
+                    },
+                    {
+                        id: "1701234567907",
+                        text: "Cliente quer expandir para serviços de pet shop. Discutir na próxima reunião.",
+                        date: "2025-08-11T09:10:00.000Z"
+                    }
+                ],
+                createdAt: "2025-06-05T14:15:00.000Z"
+            },
+            {
+                id: "1701234567908",
+                name: "Advocacia Silva & Associados",
+                niches: ["Jurídico", "Consultoria"],
+                monthlyBudget: 9200.00,
+                metaBalance: 2400.00,
+                googleBalance: 2800.00,
+                paymentMethod: "Cartão de Crédito",
+                manager: "Lucas",
+                lastRecharge: "2025-08-15",
+                balanceChecked: true,
+                comments: [
+                    {
+                        id: "1701234567909",
+                        text: "Excelente performance na área trabalhista. Leads de alta qualidade.",
+                        date: "2025-08-15T11:30:00.000Z"
+                    }
+                ],
+                createdAt: "2025-07-08T10:45:00.000Z"
+            }
+        ];
+
+        // Aguarda o sistema carregar e então adiciona os dados demo
+        document.addEventListener('DOMContentLoaded', () => {
+            // Aguardar um pouco para o sistema inicializar
+            setTimeout(() => {
+                if (window.clientManager) {
+                    // Carregar dados demo se não houver dados existentes
+                    const existingData = localStorage.getItem('clientManager_clients_demo');
+                    
+                    if (!existingData) {
+                        clientManager.clients = dadosDemo;
+                        localStorage.setItem('clientManager_clients_demo', JSON.stringify(dadosDemo));
+                        
+                        clientManager.saveToStorage();
+                        clientManager.applyFilters();
+                        clientManager.updateStats();
+                        clientManager.updateFilters();
+                        
+                        console.log('🎯 Demo carregado com', dadosDemo.length, 'clientes de exemplo!');
+                    } else {
+                        clientManager.clients = JSON.parse(existingData);
+                        clientManager.applyFilters();
+                        clientManager.updateStats();
+                        clientManager.updateFilters();
+                    }
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
